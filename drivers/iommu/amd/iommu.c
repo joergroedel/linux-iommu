@@ -3270,8 +3270,8 @@ static bool quirks_force_identity_mapping(struct pci_dev *pdev)
 	if (bridge && bridge->vendor == PCI_VENDOR_ID_ATI)
 		return false;
 
-	/* Older dGPUs lack the integrated switch, but have a ROM */
-	if (gpu_has_rom_bar(pdev))
+	/* Older dGPUs lack the integrated switch, but have a ROM (VFs don't) */
+	if (pdev->is_virtfn || gpu_has_rom_bar(pdev))
 		return false;
 
 	/* It is the GPU in an APU, force identity domain */
